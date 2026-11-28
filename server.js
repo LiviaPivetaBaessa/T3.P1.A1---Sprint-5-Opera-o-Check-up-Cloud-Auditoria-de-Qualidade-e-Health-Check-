@@ -5,6 +5,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const path = require('path');
+const fs = require('fs');
 
 // 2. Confere se o .env está completo (evita erros misteriosos depois)
 const variaveisObrigatorias = [
@@ -38,7 +39,12 @@ app.use(express.json());
 app.use(cors());
 
 // 5. Site (front-end) servido pelo próprio Express -> http://localhost:3000
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+// Procura a pasta frontend ao lado do server.js ou uma pasta acima
+const pastaFrontend = [
+    path.join(__dirname, 'frontend'),
+    path.join(__dirname, '..', 'frontend')
+].find((caminho) => fs.existsSync(caminho));
+if (pastaFrontend) app.use(express.static(pastaFrontend));
 
 // 6. Rotas da API
 app.use('/api/health', healthRoutes); // pública: Health Check (Front + UptimeRobot)
