@@ -6,6 +6,14 @@ A IA propõe charadas de tecnologia e, sozinha, chama a função `adicionarXP` p
 
 Projeto da disciplina **Serviços em Nuvem** — IFPR Campus Assis Chateaubriand.
 
+## 🔗 Links
+
+| | |
+|---|---|
+| 🌐 Aplicação (Vercel) | https://t3p1a1-sprint-5-opera-o-check-up-cl-woad.vercel.app/ |
+| ⚙️ API (Render) | https://t3-p1-a1-sprint-5-opera-o-check-up-cloud.onrender.com |
+| 🩺 Health Check | https://t3-p1-a1-sprint-5-opera-o-check-up-cloud.onrender.com/api/health |
+
 ## 🩺 Health Check e Monitoramento (Sprint 5)
 
 A rota pública `GET /api/health` (sem Token) faz um *ping* no MongoDB e informa se a API está viva:
@@ -17,7 +25,7 @@ A rota pública `GET /api/health` (sem Token) faz um *ping* no MongoDB e informa
 Se o banco não responder, a rota devolve `503` com `"status": "erro"`.
 
 - **Front-end:** uma luz no canto da tela consulta `/api/health` ao abrir a página (e a cada 1 minuto): 🟢 **Sistema Operacional** ou 🔴 **API Offline**.
-- **UptimeRobot:** um monitor HTTP(s) chama `/api/health` a cada 14 minutos, então o servidor gratuito do Render não "dorme" (sem *cold start*).
+- **UptimeRobot:** um monitor HTTP(s) chama `/api/health` a cada 5 minutos (intervalo do plano gratuito, menor que os 15 minutos de inatividade do Render), então o servidor gratuito do Render não "dorme" (sem *cold start*).
 
 ## 🧠 Como funciona o Function Calling
 
@@ -114,8 +122,13 @@ URL segura (https)                Resposta da IA
 │   └── xpService.js        # adicionarXP (MongoDB)
 ├── tools/
 │   └── ferramentas.js      # Declarações (JSON Schema) + mapa de funções
+├── frontend/
+│   ├── index.html          # Chat + login + indicador de status da API
+│   └── style.css
 ├── .env.example
+├── .gitignore
 ├── package.json
+├── README.md
 └── server.js
 ```
 
